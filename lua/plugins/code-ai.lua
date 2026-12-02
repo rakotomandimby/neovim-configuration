@@ -65,17 +65,17 @@ return {
         ai_code_ggl_medium = createPrompt(
           'AICodeGglMedium',
           {
-            { plan      = 'googleai/gemini-4-argon:medium' },
+            { plan      = 'googleai/gemini-4-carbon:medium' },
             { reword    = 'local' },
-            { implement = 'googleai/gemini-4-hydrogen:medium' },
+            { implement = 'googleai/gemini-4-argon:medium' },
           }
         ),
         ai_code_ggl_high = createPrompt(
           'AICodeGglHigh',
           {
-            { plan      = 'googleai/gemini-4-carbon:medium' },
+            { plan      = 'googleai/gemini-4-neon:medium' },
             { reword    = 'local' },
-            { implement = 'googleai/gemini-4-neon:medium' },
+            { implement = 'googleai/gemini-4-hydrogen:medium' },
           }
         ),
         ai_code_ant_high = createPrompt(
