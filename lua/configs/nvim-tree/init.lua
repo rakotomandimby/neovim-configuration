@@ -3,7 +3,7 @@ local M = {}
 local LineCountDecorator = require("configs.nvim-tree.decorators.line_count")
 
 M.opts = {
-  filters = { dotfiles = false, },
+  filters = { dotfiles = false, git_ignored = false },
   disable_netrw = true,
   hijack_netrw = true,
   git = { enable = true, },
