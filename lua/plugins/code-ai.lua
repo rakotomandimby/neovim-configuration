@@ -25,7 +25,7 @@ return {
     upload_as_public        = false,
     locale                  = 'en',
     ollama_host             = 'http://192.168.122.1:11434',
-    ollama_model            = 'gemma3:4b',
+    ollama_model            = 'granite4.2:3b', -- 'gemma3:4b',
     prompts = (function()
       local function createPrompt(command, models)
         return {
@@ -54,6 +54,14 @@ return {
             { implement = 'googleai/gemini-4-carbon:medium' },
           }
         ),
+        ai_code_ant_high = createPrompt(
+          'AICodeAntHigh',
+          {
+            { plan      = 'anthropic/claude-opus-5-5:high' },
+            { reword    = 'local' },
+            { implement = 'anthropic/claude-sonnet-5-5:high' },
+          }
+        ),
         ai_code_ant_medium = createPrompt(
           'AICodeAntMedium',
           {
@@ -62,28 +70,20 @@ return {
             { implement = 'anthropic/claude-sonnet-5-5:medium' },
           }
         ),
-        ai_code_ggl_medium = createPrompt(
-          'AICodeGglMedium',
-          {
-            { plan      = 'googleai/gemini-4-carbon:medium' },
-            { reword    = 'local' },
-            { implement = 'googleai/gemini-4-argon:medium' },
-          }
-        ),
         ai_code_ggl_high = createPrompt(
           'AICodeGglHigh',
           {
-            { plan      = 'googleai/gemini-4-neon:medium' },
+            { plan      = 'googleai/gemini-4-carbon:high' },
             { reword    = 'local' },
-            { implement = 'googleai/gemini-4-hydrogen:medium' },
+            { implement = 'googleai/gemini-4-hydrogen:high' },
           }
         ),
-        ai_code_ant_high = createPrompt(
-          'AICodeAntHigh',
+        ai_code_ggl_medium = createPrompt(
+          'AICodeGglMedium',
           {
-            { plan      = 'anthropic/claude-opus-5-5:high' },
+            { plan      = 'googleai/gemini-4-neon:high' },
             { reword    = 'local' },
-            { implement = 'anthropic/claude-sonnet-5-5:high' },
+            { implement = 'googleai/gemini-4-hydrogen:medium' },
           }
         ),
       }
