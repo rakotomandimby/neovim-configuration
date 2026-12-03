@@ -25,7 +25,7 @@ return {
     upload_as_public        = false,
     locale                  = 'en',
     ollama_host             = 'http://192.168.122.1:11434',
-    ollama_model            = 'gemma3:4b',
+    ollama_model            = 'granite4.2:3b', -- 'gemma3:4b',
     prompts = (function()
       local function createPrompt(command, models)
         return {
@@ -65,7 +65,7 @@ return {
         ai_code_ggl_medium = createPrompt(
           'AICodeGglMedium',
           {
-            { plan      = 'googleai/gemini-4-argon:medium' },
+            { plan      = 'googleai/gemini-4-carbon:high' },
             { reword    = 'local' },
             { implement = 'googleai/gemini-4-hydrogen:medium' },
           }
@@ -73,9 +73,9 @@ return {
         ai_code_ggl_high = createPrompt(
           'AICodeGglHigh',
           {
-            { plan      = 'googleai/gemini-4-carbon:medium' },
+            { plan      = 'googleai/gemini-4-neon:medium' },
             { reword    = 'local' },
-            { implement = 'googleai/gemini-4-neon:medium' },
+            { implement = 'googleai/gemini-4-hydrogen:medium' },
           }
         ),
         ai_code_ant_high = createPrompt(
